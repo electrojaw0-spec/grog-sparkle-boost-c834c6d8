@@ -1,14 +1,17 @@
 /**
  * Single, guarded service-worker registration point.
- * Never registers in dev, iframes, or Lovable preview hosts.
+ * Never registers in dev, iframes, Lovable preview hosts, or the native app shell.
  * `?sw=off` acts as a kill switch.
  */
+
+import { isNativeApp } from "@/lib/nativeApp";
 
 const SW_URL = "/sw.js";
 
 function isBlockedContext(): boolean {
   if (typeof window === "undefined") return true;
   if (!import.meta.env.PROD) return true;
+  if (isNativeApp()) return true;
 
   try {
     if (window.self !== window.top) return true;

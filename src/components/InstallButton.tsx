@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download, Share, X, ExternalLink } from "lucide-react";
+import { isNativeApp } from "@/lib/nativeApp";
 
 type BIPEvent = Event & {
   prompt: () => Promise<void>;
@@ -16,8 +17,12 @@ export function InstallButton({ className = "" }: { className?: string }) {
   const [isIos, setIsIos] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [autoPopup, setAutoPopup] = useState(false);
+  const [native, setNative] = useState(false);
 
   useEffect(() => {
+    const nativeShell = isNativeApp();
+    setNative(nativeShell);
+
     const ua = window.navigator.userAgent.toLowerCase();
     const ios = /iphone|ipad|ipod/.test(ua);
     setIsIos(ios);
@@ -44,7 +49,7 @@ export function InstallButton({ className = "" }: { className?: string }) {
     window.addEventListener("appinstalled", onInstalled);
 
     // Always pop up shortly after load (unless installed or dismissed)
-    if (!standalone && !dismissed) {
+    if (!standalone && !dismissed && !nativeShell) {
       const t = setTimeout(() => setAutoPopup(true), 1200);
       return () => {
         clearTimeout(t);
@@ -76,7 +81,7 @@ export function InstallButton({ className = "" }: { className?: string }) {
     setShowIos(true);
   };
 
-  if (installed) return null;
+  if (installed || native) return null;
 
   return (
     <>

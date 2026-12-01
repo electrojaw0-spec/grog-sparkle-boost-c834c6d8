@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F172A" />
+    <title>Scholly</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        text-align: center;
+      }
+      .card { max-width: 22rem; }
+      .mark {
+        width: 3.5rem;
+        height: 3.5rem;
+        margin: 0 auto 1rem;
+        border-radius: 1rem;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #f5c56b, #d99a2b);
+        color: #1b1305;
+        font-size: 1.75rem;
+        font-weight: 800;
+      }
+      h1 { font-size: 1.35rem; margin: 0 0 .5rem; }
+      p { margin: 0 0 1.5rem; color: #94a3b8; font-size: .95rem; line-height: 1.5; }
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: .8rem 1.6rem;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(135deg, #f5c56b, #d99a2b);
+        color: #1b1305;
+      }
+      button:disabled { opacity: .55; cursor: default; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="mark">S</div>
+      <h1>No connection</h1>
+      <p>Scholly needs the internet to reach the AI tutor, past questions and battles. Reconnect and try again.</p>
+      <button id="retry" type="button">Try again</button>
+    </div>
+    <script>
+      var APP_URL = "https://grog-sparkle-boost.lovable.app";
+      var btn = document.getElementById("retry");
+      btn.addEventListener("click", function () {
+        btn.disabled = true;
+        btn.textContent = "Connecting…";
+        window.location.href = APP_URL;
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = "Try again";
+        }, 4000);
+      });
+    </script>
+  </body>
+</html>
