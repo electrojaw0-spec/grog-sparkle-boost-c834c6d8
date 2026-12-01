@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
-import { InstallButton } from "@/components/InstallButton";
+import { InstallBanner, InstallButton } from "@/components/InstallButton";
 import { SUBJECTS } from "@/lib/subjects";
 import { ArrowRight, Sparkles, MessageSquare, BookOpen, Trophy, CheckCircle2, GraduationCap, Swords, Wifi, Users } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
@@ -77,6 +77,7 @@ const ACTIONS = [
 function HomePage() {
   return (
     <AppShell>
+      <InstallBanner />
       {/* HERO — what the app is, in one glance */}
       <section
         className="relative bg-cover bg-center"
