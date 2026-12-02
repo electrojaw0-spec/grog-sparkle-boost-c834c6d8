@@ -61,11 +61,14 @@ export const Route = createRootRoute({
   notFoundComponent: NotFoundComponent,
 });
 
+const EARLY_PWA_CAPTURE_SCRIPT = `(function(){if(window.__schollyPwaBootstrapped)return;window.__schollyPwaBootstrapped=true;window.__schollyDeferredPrompt=null;window.__schollyAppInstalled=false;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__schollyDeferredPrompt=e;if(typeof window.__schollyOnPwaChange==="function")window.__schollyOnPwaChange();});window.addEventListener("appinstalled",function(){window.__schollyAppInstalled=true;window.__schollyDeferredPrompt=null;if(typeof window.__schollyOnPwaChange==="function")window.__schollyOnPwaChange();});})();`;
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_PWA_CAPTURE_SCRIPT }} />
       </head>
       <body>
         {children}

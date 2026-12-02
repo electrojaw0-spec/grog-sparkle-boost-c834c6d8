@@ -12,6 +12,7 @@ export default defineConfig({
     plugins: [
       VitePWA({
         strategies: "generateSW",
+        outDir: "dist/client",
         registerType: "autoUpdate",
         injectRegister: null,
         filename: "sw.js",
@@ -25,12 +26,13 @@ export default defineConfig({
           cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
-              urlPattern: ({ request }) => request.mode === "navigate",
+              urlPattern: ({ request, url }) =>
+                request.mode === "navigate" &&
+                !url.pathname.startsWith("/~oauth") &&
+                !url.pathname.startsWith("/api/"),
               handler: "NetworkFirst",
               options: {
-                cacheName: "html-navigations",
                 networkTimeoutSeconds: 5,
-                expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 },
               },
             },
             {

@@ -6,6 +6,13 @@ export type BIPEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+type PwaWindow = Window & {
+  __schollyPwaBootstrapped?: boolean;
+  __schollyDeferredPrompt?: BIPEvent | null;
+  __schollyAppInstalled?: boolean;
+  __schollyOnPwaChange?: () => void;
+};
+
 export const INSTALL_BANNER_DISMISSED_KEY = "scholly-install-banner-dismissed";
 
 export interface InstallBannerState {
@@ -49,39 +56,84 @@ function notify() {
   for (const fn of subscribers) fn();
 }
 
-function detectStandalone(): boolean {
-  if (typeof window === "undefined") return false;
-  const nav = window.navigator as Navigator & { standalone?: boolean };
-  return window.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
+export function detectStandalone(win: Pick<Window, "matchMedia" | "navigator"> | null = typeof window !== "undefined" ? window : null): boolean {
+  if (!win) return false;
+  const nav = win.navigator as Navigator & { standalone?: boolean };
+  const matchesStandalone =
+    typeof win.matchMedia === "function" && win.matchMedia("(display-mode: standalone)").matches;
+  return matchesStandalone || nav.standalone === true;
+}
+
+function syncFromWindow(win: PwaWindow) {
+  if (win.__schollyDeferredPrompt) {
+    sharedDeferred = win.__schollyDeferredPrompt;
+  }
+  if (win.__schollyAppInstalled || detectStandalone(win)) {
+    sharedInstalled = true;
+    sharedDeferred = null;
+    win.__schollyDeferredPrompt = null;
+  }
 }
 
 function ensureWindowListeners() {
   if (typeof window === "undefined" || listenersAttached) return;
   listenersAttached = true;
-  sharedInstalled = detectStandalone();
+  const win = window as PwaWindow;
+  sharedInstalled = Boolean(win.__schollyAppInstalled) || detectStandalone(win);
+  sharedDeferred = win.__schollyDeferredPrompt ?? null;
   sharedDismissed = readBannerDismissed(window.localStorage);
 
-  window.addEventListener("beforeinstallprompt", (e: Event) => {
-    e.preventDefault();
-    sharedDeferred = e as BIPEvent;
+  // Connect to the single early-capture script from __root.tsx when present,
+  // avoiding duplicate beforeinstallprompt / appinstalled listeners.
+  win.__schollyOnPwaChange = () => {
+    syncFromWindow(win);
     notify();
-  });
+  };
 
-  window.addEventListener("appinstalled", () => {
-    sharedInstalled = true;
-    sharedDeferred = null;
-    notify();
-  });
+  if (!win.__schollyPwaBootstrapped) {
+    win.__schollyPwaBootstrapped = true;
+    window.addEventListener("beforeinstallprompt", (e: Event) => {
+      e.preventDefault();
+      sharedDeferred = e as BIPEvent;
+      win.__schollyDeferredPrompt = sharedDeferred;
+      notify();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      sharedInstalled = true;
+      sharedDeferred = null;
+      win.__schollyAppInstalled = true;
+      win.__schollyDeferredPrompt = null;
+      notify();
+    });
+  }
 
   const mql = window.matchMedia("(display-mode: standalone)");
   const onDisplayChange = () => {
-    if (detectStandalone()) {
+    if (detectStandalone(win)) {
       sharedInstalled = true;
       sharedDeferred = null;
+      win.__schollyAppInstalled = true;
+      win.__schollyDeferredPrompt = null;
       notify();
     }
   };
   mql.addEventListener?.("change", onDisplayChange);
+}
+
+export async function triggerDeferredInstall(
+  deferred: BIPEvent | null,
+  clearDeferred: () => void,
+): Promise<"accepted" | "dismissed" | "unavailable"> {
+  if (!deferred) return "unavailable";
+  clearDeferred();
+  try {
+    await deferred.prompt();
+    const { outcome } = await deferred.userChoice;
+    return outcome;
+  } catch {
+    return "unavailable";
+  }
 }
 
 export function usePwaInstall() {
@@ -94,7 +146,8 @@ export function usePwaInstall() {
 
   useEffect(() => {
     ensureWindowListeners();
-    sharedInstalled = sharedInstalled || detectStandalone();
+    const win = window as PwaWindow;
+    syncFromWindow(win);
     sharedDismissed = readBannerDismissed(window.localStorage);
 
     const ua = window.navigator.userAgent.toLowerCase();
@@ -118,17 +171,13 @@ export function usePwaInstall() {
   }, []);
 
   const promptInstall = async (): Promise<"accepted" | "dismissed" | "unavailable"> => {
-    if (!sharedDeferred) return "unavailable";
-    const event = sharedDeferred;
-    sharedDeferred = null;
-    notify();
-    await event.prompt();
-    const { outcome } = await event.userChoice;
-    if (outcome === "accepted") {
-      sharedInstalled = true;
+    const win = typeof window !== "undefined" ? (window as PwaWindow) : null;
+    const event = sharedDeferred ?? win?.__schollyDeferredPrompt ?? null;
+    return triggerDeferredInstall(event, () => {
+      sharedDeferred = null;
+      if (win) win.__schollyDeferredPrompt = null;
       notify();
-    }
-    return outcome;
+    });
   };
 
   const dismissBanner = () => {
