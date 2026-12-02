@@ -24,6 +24,7 @@ export type Database = {
           redeemed_at: string | null
           used: boolean
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -50,6 +51,7 @@ export type Database = {
           id: string
           secret_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -72,6 +74,7 @@ export type Database = {
           post_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content?: string | null
@@ -106,6 +109,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -138,6 +142,7 @@ export type Database = {
           subject_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           comment_count?: number
@@ -172,6 +177,7 @@ export type Database = {
           school: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_id?: number
           course?: string | null
@@ -189,6 +195,64 @@ export type Database = {
           id?: string
           school?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      tournament_members: {
+        Row: {
+          device_id: string
+          last_seen: string
+          role: string
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_id: string
+          last_seen?: string
+          role: string
+          room_id: string
+        }
+        Update: {
+          device_id?: string
+          last_seen?: string
+          role?: string
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tournament_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "tournament_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tournament_rooms: {
+        Row: {
+          code: string
+          created_at: string
+          host_id: string
+          id: string
+          state: NonNullable<Json>
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          host_id: string
+          id?: string
+          state: NonNullable<Json>
+          version?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          host_id?: string
+          id?: string
+          state?: NonNullable<Json>
+          version?: number
         }
         Relationships: []
       }
@@ -215,6 +279,7 @@ export type Database = {
           time_limit_seconds: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -302,6 +367,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      tournament_compare_swap: {
+        Args: { p_id: string; p_state: Json; p_version: number }
+        Returns: boolean
       }
     }
     Enums: {
