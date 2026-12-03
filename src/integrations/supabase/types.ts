@@ -198,9 +198,56 @@ export type Database = {
         }
         Relationships: []
       }
+      tournament_events: {
+        Row: {
+          avatar: number
+          content: string
+          created_at: string
+          device_id: string
+          id: string
+          kind: string
+          name: string
+          player_id: string | null
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar?: number
+          content: string
+          created_at?: string
+          device_id: string
+          id?: string
+          kind: string
+          name: string
+          player_id?: string | null
+          room_id: string
+        }
+        Update: {
+          avatar?: number
+          content?: string
+          created_at?: string
+          device_id?: string
+          id?: string
+          kind?: string
+          name?: string
+          player_id?: string | null
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tournament_events_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "tournament_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tournament_members: {
         Row: {
           device_id: string
+          last_chat_at: string | null
+          last_reaction_at: string | null
           last_seen: string
           role: string
           room_id: string
@@ -208,12 +255,16 @@ export type Database = {
         ComputedFields: never
         Insert: {
           device_id: string
+          last_chat_at?: string | null
+          last_reaction_at?: string | null
           last_seen?: string
           role: string
           room_id: string
         }
         Update: {
           device_id?: string
+          last_chat_at?: string | null
+          last_reaction_at?: string | null
           last_seen?: string
           role?: string
           room_id?: string
@@ -221,6 +272,48 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "tournament_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "tournament_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tournament_predictions: {
+        Row: {
+          avatar: number
+          created_at: string
+          device_id: string
+          match_id: number
+          name: string
+          pick: number
+          room_id: string
+          round: number
+        }
+        ComputedFields: never
+        Insert: {
+          avatar?: number
+          created_at?: string
+          device_id: string
+          match_id: number
+          name: string
+          pick: number
+          room_id: string
+          round: number
+        }
+        Update: {
+          avatar?: number
+          created_at?: string
+          device_id?: string
+          match_id?: number
+          name?: string
+          pick?: number
+          room_id?: string
+          round?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tournament_predictions_room_id_fkey"
             columns: ["room_id"]
             isOneToOne: false
             referencedRelation: "tournament_rooms"
@@ -255,6 +348,33 @@ export type Database = {
           version?: number
         }
         Relationships: []
+      }
+      tournament_votes: {
+        Row: {
+          device_id: string
+          player_id: string
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_id: string
+          player_id: string
+          room_id: string
+        }
+        Update: {
+          device_id?: string
+          player_id?: string
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tournament_votes_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "tournament_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       versus_rooms: {
         Row: {
@@ -367,6 +487,30 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      tournament_audience_submit: {
+        Args: {
+          p_avatar: number
+          p_content?: string
+          p_device: string
+          p_kind: string
+          p_match?: number
+          p_name: string
+          p_pick?: number
+          p_player?: string
+          p_room: string
+          p_round?: number
+        }
+        Returns: boolean
+      }
+      tournament_audience_view: {
+        Args: {
+          p_device: string
+          p_match?: number
+          p_room: string
+          p_round?: number
+        }
+        Returns: Json
       }
       tournament_compare_swap: {
         Args: { p_id: string; p_state: Json; p_version: number }

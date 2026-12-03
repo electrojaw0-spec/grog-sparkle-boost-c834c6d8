@@ -18,6 +18,7 @@ import { Route as SubjectsRouteImport } from './routes/subjects'
 import { Route as TutorRouteImport } from './routes/tutor'
 import { Route as VersusRouteImport } from './routes/versus'
 import { Route as VersusOnlineRouteImport } from './routes/versus-online'
+import { Route as VersusTournamentRouteImport } from './routes/versus-tournament'
 import { Route as SubjectsSubjectIdRouteImport } from './routes/subjects.$subjectId'
 import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 
@@ -66,6 +67,11 @@ const VersusOnlineRoute = VersusOnlineRouteImport.update({
   path: '/versus-online',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VersusTournamentRoute = VersusTournamentRouteImport.update({
+  id: '/versus-tournament',
+  path: '/versus-tournament',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SubjectsSubjectIdRoute = SubjectsSubjectIdRouteImport.update({
   id: '/$subjectId',
   path: '/$subjectId',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/tutor': typeof TutorRoute
   '/versus': typeof VersusRoute
   '/versus-online': typeof VersusOnlineRoute
+  '/versus-tournament': typeof VersusTournamentRoute
   '/subjects/$subjectId': typeof SubjectsSubjectIdRoute
   '/api/public/chat': typeof ApiPublicChatRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/tutor': typeof TutorRoute
   '/versus': typeof VersusRoute
   '/versus-online': typeof VersusOnlineRoute
+  '/versus-tournament': typeof VersusTournamentRoute
   '/subjects/$subjectId': typeof SubjectsSubjectIdRoute
   '/api/public/chat': typeof ApiPublicChatRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/tutor': typeof TutorRoute
   '/versus': typeof VersusRoute
   '/versus-online': typeof VersusOnlineRoute
+  '/versus-tournament': typeof VersusTournamentRoute
   '/subjects/$subjectId': typeof SubjectsSubjectIdRoute
   '/api/public/chat': typeof ApiPublicChatRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/tutor'
     | '/versus'
     | '/versus-online'
+    | '/versus-tournament'
     | '/subjects/$subjectId'
     | '/api/public/chat'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/tutor'
     | '/versus'
     | '/versus-online'
+    | '/versus-tournament'
     | '/subjects/$subjectId'
     | '/api/public/chat'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/tutor'
     | '/versus'
     | '/versus-online'
+    | '/versus-tournament'
     | '/subjects/$subjectId'
     | '/api/public/chat'
   fileRoutesById: FileRoutesById
@@ -169,6 +181,7 @@ export interface RootRouteChildren {
   TutorRoute: typeof TutorRoute
   VersusRoute: typeof VersusRoute
   VersusOnlineRoute: typeof VersusOnlineRoute
+  VersusTournamentRoute: typeof VersusTournamentRoute
   ApiPublicChatRoute: typeof ApiPublicChatRoute
 }
 
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VersusOnlineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/versus-tournament': {
+      id: '/versus-tournament'
+      path: '/versus-tournament'
+      fullPath: '/versus-tournament'
+      preLoaderRoute: typeof VersusTournamentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/subjects/$subjectId': {
       id: '/subjects/$subjectId'
       path: '/$subjectId'
@@ -276,6 +296,7 @@ const rootRouteChildren: RootRouteChildren = {
   TutorRoute: TutorRoute,
   VersusRoute: VersusRoute,
   VersusOnlineRoute: VersusOnlineRoute,
+  VersusTournamentRoute: VersusTournamentRoute,
   ApiPublicChatRoute: ApiPublicChatRoute,
 }
 export const routeTree = rootRouteImport

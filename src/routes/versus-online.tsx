@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
@@ -242,6 +242,8 @@ function OnlineVersusPage() {
             Both players answer the same question — the correct answer stays hidden until you both lock in.
           </p>
         </header>
+
+        {!room && <Button asChild variant="outline" className="w-full mb-5"><Link to="/versus-tournament"><Trophy />Tournament Mode</Link></Button>}
 
         {/* HOME */}
         {!room && mode === "home" && (

@@ -213,6 +213,9 @@ function VersusPage() {
                 Open online mode <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
+            <Button asChild variant="outline" className="sm:col-span-2 h-auto py-4 justify-between rounded-lg border-gold/40 bg-gold/5">
+              <Link to="/versus-tournament"><span className="flex items-center gap-3"><Trophy className="h-6 w-6 text-gold" /><span className="text-left"><span className="block font-semibold">Tournament Mode</span><span className="block text-xs text-muted-foreground">2–8 competitors · Live audience · Championship bracket</span></span></span><ArrowRight /></Link>
+            </Button>
           </div>
         )}
 
