@@ -1,3 +1,7 @@
+# Home dashboard
+- [ ] Replace promotional home sections with a three-column grid of existing features.
+- [ ] Verify mobile/tablet/desktop layout, feature navigation, and retained installation access.
+
 # Versus improvements
 - [x] Add protected tournament rooms, competitors, spectators, authoritative brackets and reconnect support.
 - [x] Add Tournament Mode interface without changing one-on-one battles.
