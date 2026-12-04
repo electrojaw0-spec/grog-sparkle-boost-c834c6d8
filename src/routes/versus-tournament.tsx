@@ -24,7 +24,19 @@ export const Route = createFileRoute('/versus-tournament')({
 });
 const SAVE_KEY = 'scholly-tournament-v1';
 const STAGES = ['Quarterfinals', 'Semifinals', 'Final'];
-type ActionData = Parameters<typeof tournamentFn>[0]['data'];
+type ActionKind = 'create' | 'join' | 'watch' | 'read' | 'ready' | 'start' | 'answer' | 'leave';
+type ActionExtra = {
+  id?: string;
+  code?: string;
+  name?: string;
+  avatar?: number;
+  category?: Category;
+  difficulty?: Difficulty;
+  match?: number;
+  round?: number;
+  pick?: number;
+  ready?: boolean;
+};
 
 function TournamentPage() {
   const call = useServerFn(tournamentFn);
@@ -48,7 +60,7 @@ function TournamentPage() {
     setRoom(view); setNow(view.serverNow); setConnected(true);
     localStorage.setItem(SAVE_KEY, JSON.stringify({ id: view.id }));
   };
-  const act = async (action: ActionData['action'], extra: Partial<ActionData> = {}) => {
+  const act = async (action: ActionKind, extra: ActionExtra = {}) => {
     if (lock.current) return;
     lock.current = true; setBusy(true); setError('');
     try {
@@ -140,7 +152,7 @@ function TournamentPage() {
           </section>}
           {room.matches.length > 0 && <section aria-label="Tournament bracket"><h2 className="font-bold text-lg mb-4 flex gap-2 items-center"><Trophy className="h-5 w-5 text-gold" />Championship bracket</h2><div className="grid md:grid-cols-3 gap-5">{STAGES.map((stage, index) => <div key={stage}><h3 className="text-xs uppercase font-semibold text-muted-foreground mb-3">{stage}</h3><div className="space-y-3">{room.matches.filter(m => m.stage === index).map(m => <Button key={m.id} variant="outline" className={`w-full h-auto p-3 flex-col items-stretch whitespace-normal gap-2 ${m.id === match?.id ? 'border-primary/60 bg-primary/5' : ''}`} onClick={() => setSelectedMatch(m.id)} aria-label={`Watch match ${m.id + 1}`}><div className="flex items-center justify-between text-[11px] text-muted-foreground"><span>Match {m.id + 1}</span><span>{m.status === 'playing' ? '● Live' : m.status === 'done' ? m.reason : 'Waiting'}</span></div>{m.players.map((p, i) => <div key={i} className={`flex items-center justify-between gap-2 text-sm ${p && p === m.winner ? 'text-primary font-bold' : ''}`}><span className="min-w-0 break-words">{competitorName(p)}</span><span className="shrink-0">{p === m.winner && p ? '✓ ' : ''}{m.scores[i]}</span></div>)}</Button>)}</div></div>)}</div></section>}
         </div>
-        <aside className="min-w-0 lg:border-l lg:border-border lg:pl-6"><TournamentAudience room={room} match={match} connected={connected} /></aside>
+        <aside className="min-w-0 lg:border-l lg:border-border lg:pl-6"><TournamentAudience room={room} match={match} connected={connected} displayName={name} /></aside>
       </div>
     </>}
   </section></AppShell>;

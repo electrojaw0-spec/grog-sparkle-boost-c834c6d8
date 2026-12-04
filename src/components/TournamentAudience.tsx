@@ -8,7 +8,7 @@ import type { PublicMatch, TournamentView } from '@/lib/tournamentRules';
 import { UserAvatar } from './UserAvatar';
 import { Button } from './ui/button';
 
-export function TournamentAudience({ room, match, connected }: { room: TournamentView; match: PublicMatch | undefined; connected: boolean }) {
+export function TournamentAudience({ room, match, connected, displayName }: { room: TournamentView; match: PublicMatch | undefined; connected: boolean; displayName: string }) {
   const call = useServerFn(tournamentAudienceFn);
   const [audience, setAudience] = useState<AudienceView | null>(null);
   const [text, setText] = useState('');
@@ -38,7 +38,7 @@ export function TournamentAudience({ room, match, connected }: { room: Tournamen
     requestLock.current = true; setBusy(true); setError('');
     try {
       const g = getGuest();
-      const result = await call({ data: { ...getGuestAuth(), id: room.id, action, name: g.display_name, avatar: g.avatar_id, match: match?.id ?? 0, round: match?.round ?? 0, ...extra } });
+      const result = await call({ data: { ...getGuestAuth(), id: room.id, action, name: displayName.trim() || g.display_name, avatar: g.avatar_id, match: match?.id ?? 0, round: match?.round ?? 0, ...extra } });
       setAudience(result);
       if (action === 'chat') { setText(''); lastChat.current = Date.now(); setCooldown(true); }
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not save interaction'); }
