@@ -90,26 +90,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       </main>
 
-      <nav className="md:hidden sticky bottom-0 z-40 glass border-t">
-        <div className="grid grid-cols-5">
-          {NAV.map(({ to, label, icon: Icon }) => {
-            const active = pathname === to || (to !== "/" && pathname.startsWith(to));
-            return (
-              <Link
-                key={to}
-                to={to}
-                className={`flex flex-col items-center gap-1 py-2.5 text-xs ${
-                  active ? "text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                <Icon className="h-5 w-5" />
-                {label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
       <footer className="hidden md:block py-6 text-center text-xs text-muted-foreground">
         © {new Date().getFullYear()} Scholly.AI · Built for West African scholars
       </footer>
