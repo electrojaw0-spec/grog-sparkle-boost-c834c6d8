@@ -1,6 +1,7 @@
 # Home dashboard
 - [x] Replace promotional home sections with a three-column grid of existing features.
 - [x] Verify mobile/tablet/desktop layout, feature navigation, and retained installation access.
+- [x] Remove the fixed bottom navigation bar and reclaim its screen space on mobile.
 
 # Versus improvements
 - [x] Add protected tournament rooms, competitors, spectators, authoritative brackets and reconnect support.
