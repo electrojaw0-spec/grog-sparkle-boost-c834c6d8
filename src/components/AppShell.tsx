@@ -44,7 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={to}
                   to={to}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${
+                  className={`flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-3 py-2 rounded-lg text-sm transition-colors whitespace-nowrap ${
                     active ? "bg-primary/15 text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                   }`}
                 >
@@ -54,15 +54,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
           <ThemeToggle />
           <Link
             to="/profile"
-            className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 hover:bg-secondary"
+            className="flex items-center gap-2 rounded-full p-1 lg:pr-3 hover:bg-secondary"
             aria-label="Open your profile"
           >
             <UserAvatar avatarId={profile?.avatar_id ?? 1} name={profile?.display_name} size={32} />
-            <span className="hidden sm:inline text-xs font-semibold max-w-[100px] truncate">
+            <span className="hidden lg:inline text-xs font-semibold max-w-[100px] truncate">
               {profile?.display_name ?? "Scholar"}
             </span>
           </Link>
