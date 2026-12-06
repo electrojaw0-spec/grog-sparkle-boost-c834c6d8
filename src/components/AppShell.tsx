@@ -23,58 +23,71 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isTutor = pathname.startsWith("/tutor");
   const locked = !isAdmin && !isTutor && (!access.ready || !access.hasAccess);
 
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 glass">
-        <div className="container mx-auto flex items-center justify-between px-4 py-3 gap-2">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <img src={schollyLogo} alt="Scholly AI logo" className="h-10 w-10 rounded-xl object-contain bg-white" />
-            <div className="leading-tight">
-              <div className="font-display text-lg font-bold">
-                Scholly<span className="text-gradient-gold">AI</span>
+    <div className={isTutor ? "h-dvh overflow-hidden" : "min-h-screen flex flex-col"}>
+      {!isTutor && (
+        <header className="sticky top-0 z-40 glass">
+          <div className="container mx-auto flex items-center justify-between px-4 py-3 gap-2">
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <img
+                src={schollyLogo}
+                alt="Scholly AI logo"
+                className="h-10 w-10 rounded-xl object-contain bg-white"
+              />
+              <div className="leading-tight">
+                <div className="font-display text-lg font-bold">
+                  Scholly<span className="text-gradient-gold">AI</span>
+                </div>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                  WAEC companion
+                </div>
               </div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">WAEC companion</div>
+            </Link>
+            <nav className="hidden md:flex items-center gap-1">
+              {NAV.map(({ to, label, icon: Icon }) => {
+                const active = pathname === to || (to !== "/" && pathname.startsWith(to));
+                return (
+                  <Link
+                    key={to}
+                    to={to}
+                    className={`flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-3 py-2 rounded-lg text-sm transition-colors whitespace-nowrap ${
+                      active
+                        ? "bg-primary/15 text-foreground"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" /> {label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <ThemeToggle />
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 rounded-full p-1 lg:pr-3 hover:bg-secondary"
+                aria-label="Open your profile"
+              >
+                <UserAvatar
+                  avatarId={profile?.avatar_id ?? 1}
+                  name={profile?.display_name}
+                  size={32}
+                />
+                <span className="hidden lg:inline text-xs font-semibold max-w-[100px] truncate">
+                  {profile?.display_name ?? "Scholar"}
+                </span>
+              </Link>
             </div>
-          </Link>
-          <nav className="hidden md:flex items-center gap-1">
-            {NAV.map(({ to, label, icon: Icon }) => {
-              const active = pathname === to || (to !== "/" && pathname.startsWith(to));
-              return (
-                <Link
-                  key={to}
-                  to={to}
-                  className={`flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-3 py-2 rounded-lg text-sm transition-colors whitespace-nowrap ${
-                    active ? "bg-primary/15 text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" /> {label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-          <ThemeToggle />
-          <Link
-            to="/profile"
-            className="flex items-center gap-2 rounded-full p-1 lg:pr-3 hover:bg-secondary"
-            aria-label="Open your profile"
-          >
-            <UserAvatar avatarId={profile?.avatar_id ?? 1} name={profile?.display_name} size={32} />
-            <span className="hidden lg:inline text-xs font-semibold max-w-[100px] truncate">
-              {profile?.display_name ?? "Scholar"}
-            </span>
-          </Link>
           </div>
+        </header>
+      )}
 
-        </div>
-      </header>
-
-      <main className="flex-1">
-        {!isAdmin && access.ready && access.onTrial && access.trialUntil && (
+      <main className={isTutor ? "h-full min-h-0" : "flex-1"}>
+        {!isAdmin && !isTutor && access.ready && access.onTrial && access.trialUntil && (
           <div className="bg-primary/15 text-foreground text-center text-xs font-semibold py-2 px-4">
-            Free trial: {Math.max(1, Math.ceil((access.trialUntil - Date.now()) / 86400000))} days left of your 1-month (30-day) trial
+            Free trial: {Math.max(1, Math.ceil((access.trialUntil - Date.now()) / 86400000))} days
+            left of your 1-month (30-day) trial
           </div>
         )}
         {!locked ? (
@@ -90,12 +103,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       </main>
 
-      <footer className="hidden md:block py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Scholly.AI · Built for West African scholars
-      </footer>
+      {!isTutor && (
+        <footer className="hidden md:block py-6 text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Scholly.AI · Built for West African scholars
+        </footer>
+      )}
 
       {/* Suppress unused import warning */}
-      <span className="hidden"><Sparkles /></span>
+      <span className="hidden">
+        <Sparkles />
+      </span>
     </div>
   );
 }

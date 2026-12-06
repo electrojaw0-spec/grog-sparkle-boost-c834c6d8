@@ -19,3 +19,6 @@
 - [x] Hide the browser install prompt and skip service-worker registration inside the native app.
 - [ ] Build a testable APK — waiting on the user's target choice and a machine with Android Studio (no Java/Android SDK in this workspace).
 - [ ] Publish to Google Play — needs a Play Developer account and store listing assets.
+# Tutor interface
+- [x] Replace the constrained Tutor layout with a full-screen, dark chat and accessible photo composer while preserving existing logic.
+- [x] Verify real Tutor responses, photo answers, expanding input, scrolling, and 360/390/430px mobile, tablet, laptop, desktop, and rotated layouts; physical-device keyboard/camera testing remains unavailable.

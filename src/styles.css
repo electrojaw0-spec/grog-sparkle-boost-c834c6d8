@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../node_modules/streamdown/dist";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -54,14 +55,16 @@
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
-    src: url("https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dRZNA.woff2") format("woff2");
+    src: url("https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dRZNA.woff2")
+      format("woff2");
   }
   @font-face {
     font-family: "Sora";
     font-style: normal;
     font-weight: 100 800;
     font-display: swap;
-    src: url("https://fonts.gstatic.com/s/sora/v14/xMQOuFFYT72X5wkB_18qmnndmSdSnk-DKQJRBg.woff2") format("woff2");
+    src: url("https://fonts.gstatic.com/s/sora/v14/xMQOuFFYT72X5wkB_18qmnndmSdSnk-DKQJRBg.woff2")
+      format("woff2");
   }
 }
 
@@ -82,13 +85,13 @@
   --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.96 0.01 260);
-  --secondary-foreground: oklch(0.30 0.04 265);
+  --secondary-foreground: oklch(0.3 0.04 265);
 
   --muted: oklch(0.96 0.01 260);
-  --muted-foreground: oklch(0.50 0.02 265);
+  --muted-foreground: oklch(0.5 0.02 265);
 
   --accent: oklch(0.93 0.04 265);
-  --accent-foreground: oklch(0.30 0.04 265);
+  --accent-foreground: oklch(0.3 0.04 265);
 
   --gold: oklch(0.78 0.15 75);
   --gold-foreground: oklch(0.22 0.04 265);
@@ -108,8 +111,8 @@
   --dashboard-learn: oklch(0.49 0.17 265);
   --dashboard-connect: oklch(0.45 0.11 160);
   --dashboard-battle: oklch(0.52 0.17 25);
-  --dashboard-champion: oklch(0.48 0.10 75);
-  --dashboard-subjects: oklch(0.44 0.10 220);
+  --dashboard-champion: oklch(0.48 0.1 75);
+  --dashboard-subjects: oklch(0.44 0.1 220);
   --dashboard-online: oklch(0.49 0.16 305);
 }
 
@@ -132,13 +135,13 @@
   --muted: oklch(0.26 0.025 265);
   --muted-foreground: oklch(0.72 0.02 265);
 
-  --accent: oklch(0.30 0.04 268);
+  --accent: oklch(0.3 0.04 268);
   --accent-foreground: oklch(0.95 0.01 260);
 
-  --gold: oklch(0.80 0.15 78);
+  --gold: oklch(0.8 0.15 78);
   --gold-foreground: oklch(0.18 0.03 265);
 
-  --destructive: oklch(0.58 0.20 27);
+  --destructive: oklch(0.58 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
 
   --border: oklch(0.96 0.01 260 / 12%);
@@ -153,17 +156,17 @@
   --dashboard-connect: oklch(0.78 0.12 160);
   --dashboard-battle: oklch(0.78 0.12 25);
   --dashboard-champion: oklch(0.82 0.12 75);
-  --dashboard-subjects: oklch(0.79 0.10 220);
+  --dashboard-subjects: oklch(0.79 0.1 220);
   --dashboard-online: oklch(0.79 0.12 305);
 }
-
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
 
-  html, body {
+  html,
+  body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -175,17 +178,28 @@
     background-attachment: fixed;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  .bg-gradient-hero { background-image: var(--gradient-hero); }
-  .bg-gradient-primary { background-image: var(--gradient-primary); }
-  .bg-gradient-gold { background-image: var(--gradient-gold); }
-  .bg-gradient-card { background-image: var(--gradient-card); }
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+  .bg-gradient-card {
+    background-image: var(--gradient-card);
+  }
   .text-gradient-gold {
     background-image: var(--gradient-gold);
     -webkit-background-clip: text;
@@ -203,29 +217,196 @@
     backdrop-filter: blur(8px);
     border: 1px solid var(--border);
   }
-  .glow { box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--primary) 35%, transparent); }
-  .glow-gold { box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--gold) 45%, transparent); }
+  .glow {
+    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  .glow-gold {
+    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--gold) 45%, transparent);
+  }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
   }
-  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
 
   @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 50%, transparent); }
-    70% { box-shadow: 0 0 0 14px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 50%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 14px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
   }
-  .animate-pulse-ring { animation: pulse-ring 2.2s infinite; }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.2s infinite;
+  }
 
   @keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
   }
   .animate-shimmer {
-    background: linear-gradient(90deg, transparent, color-mix(in oklab, white 12%, transparent), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, white 12%, transparent),
+      transparent
+    );
     background-size: 200% 100%;
     animation: shimmer 2s linear infinite;
+  }
+}
+
+/* Tutor-only theme: the rest of Scholly retains its existing appearance. */
+.tutor-screen {
+  --background: oklch(0.155 0.016 270);
+  --foreground: oklch(0.95 0.006 270);
+  --card: oklch(0.205 0.02 270);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.26 0.025 285);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--card);
+  --muted-foreground: oklch(0.73 0.015 270);
+  --primary: oklch(0.76 0.13 295);
+  --primary-foreground: var(--background);
+  --accent: oklch(0.275 0.025 285);
+  --accent-foreground: var(--foreground);
+  --gold: oklch(0.82 0.12 85);
+  --gold-foreground: oklch(0.2 0.015 270);
+  --border: oklch(0.94 0.01 270 / 10%);
+  --input: oklch(0.94 0.01 270 / 14%);
+  --ring: var(--primary);
+  position: fixed;
+  inset-inline: 0;
+  top: var(--tutor-top, 0px);
+  height: var(--tutor-height, 100dvh);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  letter-spacing: 0;
+}
+.tutor-screen h1,
+.tutor-screen h2 {
+  letter-spacing: 0;
+}
+.tutor-header {
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px
+    max(12px, env(safe-area-inset-left));
+  flex-shrink: 0;
+}
+.tutor-conversation > div {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+.tutor-transcript {
+  min-height: 100%;
+}
+.tutor-welcome {
+  padding-block: 20px;
+}
+.tutor-message {
+  overflow-wrap: anywhere;
+}
+.tutor-user-message {
+  background: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.tutor-answer {
+  overflow: visible;
+}
+.tutor-answer > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.tutor-answer pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tutor-answer table {
+  width: 100%;
+  table-layout: fixed;
+}
+.tutor-answer th,
+.tutor-answer td {
+  overflow-wrap: anywhere;
+}
+.tutor-answer a {
+  color: var(--primary);
+}
+.tutor-composer {
+  padding-top: 8px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  background: var(--background);
+}
+.tutor-prompt [data-slot="input-group"] {
+  background: var(--card);
+  border-radius: 8px;
+  min-width: 0;
+}
+.tutor-prompt textarea {
+  flex: none;
+  max-height: min(160px, 26dvh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  field-sizing: fixed;
+}
+@media (min-width: 768px) {
+  .tutor-header {
+    padding-inline: 24px;
+  }
+  .tutor-composer {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 500px) {
+  .tutor-header {
+    padding-block: 6px;
+  }
+  .tutor-header > div + div {
+    display: none;
+  }
+  .tutor-welcome {
+    padding-block: 8px;
+  }
+  .tutor-welcome > img {
+    height: 40px;
+    width: 40px;
+    margin-bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutor-screen *,
+  .tutor-screen *::before,
+  .tutor-screen *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
